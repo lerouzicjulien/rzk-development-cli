@@ -1,0 +1,38 @@
+{
+  "name": "rzk-development",
+  "version": "1.2.1",
+  "description": "Carte de visite CLI de Julien Le Rouzic, développeur full-stack — npx rzk-development",
+  "keywords": [
+    "card",
+    "cli",
+    "business-card",
+    "npx",
+    "rzk-development"
+  ],
+  "homepage": "https://rzk-development.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lerouzicjulien/rzk-development-cli.git"
+  },
+  "author": "Julien Le Rouzic <contact@rzk-development.com> (https://rzk-development.com)",
+  "license": "MIT",
+  "type": "commonjs",
+  "bin": {
+    "rzk-development": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=12"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}

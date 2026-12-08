@@ -1,0 +1,29 @@
+# Publie la carte sur npm à chaque tag de version (v1.2.2, v1.3.0…).
+# Authentification sans token, via « Trusted publishing » (OIDC) :
+# à configurer une fois sur npmjs.com → package rzk-development → Settings → Trusted Publisher.
+name: Publish to npm
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+  id-token: write # requis pour l'authentification OIDC avec npm
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24 # embarque npm ≥ 11.5.1, requis pour le trusted publishing
+          registry-url: "https://registry.npmjs.org"
+
+      - run: npm install
+      - run: npm run build
+      - run: node dist/index.js --no-menu --no-animation # test rapide : la carte s'affiche
+      - run: npm publish --provenance
